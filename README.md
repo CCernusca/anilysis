@@ -1,8 +1,8 @@
-# anilysis
+# AniLysis
 
 A static webapp made using HTML, CSS and JS which fetches a user's watched anime from their AniList profile and analyses tags and score distributions.
 
-![Demo image of the webapp in use](assets/demo-use.png)
+![Demo image of the webapp in use](static/assets/demo-use.png)
 *Demo image of the webapp in use*
 
 ## Structure
@@ -26,12 +26,12 @@ The user has the following options for interaction with the webapp:
 
 Selection choices can be altered after fetching, and animes and tags will be recomputed on the fly without new fetches.
 
-![Demo image showing animes being filtered](assets/demo-selection.png)
+![Demo image showing animes being filtered](static/assets/demo-selection.png)
 *Demo image showing animes being filtered*
 
 - The user can click on any of the listed tags to open a dropdown list of all anime which include the selected tag. For each anime, the name, community acceptance of the tag as well as a link to the AniList page of the anime (by clicking on the name) are provided.
 
-![Demo image showing anime dropdown for a tag](assets/demo-anime.png)
+![Demo image showing anime dropdown for a tag](static/assets/demo-anime.png)
 *Demo image showing anime dropdown for a tag*
 
 ## Workflow
