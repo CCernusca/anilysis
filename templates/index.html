@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AniLysis</title>
+  <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AniLysis</div>
+
+    <div class="controls">
+      <!-- Status filter dropdown -->
+      <div class="dropdown" id="statusDropdown">
+        <button type="button" class="dropdown-toggle" id="statusToggle" aria-expanded="false">
+          Status <span id="statusSummary">(6/6)</span> ▾
+        </button>
+        <div class="dropdown-menu" id="statusMenu">
+          <label><input type="checkbox" value="COMPLETED" checked> Completed</label>
+          <label><input type="checkbox" value="CURRENT" checked> Watching</label>
+          <label><input type="checkbox" value="PAUSED" checked> Paused</label>
+          <label><input type="checkbox" value="DROPPED" checked> Dropped</label>
+          <label><input type="checkbox" value="REPEATING" checked> Rewatching</label>
+          <label><input type="checkbox" value="PLANNING" checked> Planning</label>
+        </div>
+      </div>
+
+      <!-- Tag acceptance cutoff slider -->
+      <div class="slider-group">
+        <label for="cutoff">Tag cutoff</label>
+        <input type="range" id="cutoff" min="0" max="100" step="1" value="90">
+        <span id="cutoffValue">90%</span>
+      </div>
+
+      <!-- Username input -->
+      <form id="userForm" class="user-form">
+        <input type="text" id="username" placeholder="AniList username" autocomplete="off" required>
+        <button type="submit">Fetch</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <!-- Data output -->
+    <div id="status" class="status-msg">Enter an AniList username to get started.</div>
+    <div id="summary" class="summary"></div>
+    <ol id="tagList" class="tag-list"></ol>
+  </main>
+
+  <script src="../static/js/main.js"></script>
+</body>
+</html>
