@@ -11,6 +11,7 @@ The webapp consists of:
 
 - A topbar, containing a text input for the user's AniList username, a slider for the tag community acceptance cutoff and a dropdown for filtering by anime status, as well as the "Fetch" button for getting the analysis results.
 - A main section, in which either a prompt for the user to enter their username or an interactive breakdown of the user profile's tags and scores.
+- A modal which shows a detailed normal distribution of scores across a selected tag.
 
 ## Usage
 
@@ -23,6 +24,8 @@ The user has the following options for interaction with the webapp:
 - The user can open a dropdown to filter anime based on their status by unchecking or checking checkboxes for each status.
 - The user presses the "Fetch" button to start the webapp analysis of the user's profile.
 - The user can then scroll through the analysis results.
+  - By clickling on a tag entry, the user can see all anime which include this tag.
+  - By clicking on a small score distribution, the user can open a large modal to view the distribution in more detail.
 
 Selection choices can be altered after fetching, and results will be recomputed on the fly without new fetches.
 
@@ -48,32 +51,52 @@ The summary section at the top of the main results shows the following informati
 
 ### Tag breakdown
 
-- The user can select the parameter by which the tags in the breakdown should be ordered and asc/desc, with the following options:
-  - Anime (How many anime the tag occurs in)
-  - Alphabetical
-  - Average score
-  - Standard deviation (of scores)
-  - Scored anime (How many anime which the tag occurs in are scored)
+The user can select the parameter by which the tags in the breakdown should be ordered and asc/desc, with the following options:
+
+- Anime (How many anime the tag occurs in)
+- Alphabetical
+- Average score
+- Standard deviation (of scores)
+- Scored anime (How many anime which the tag occurs in are scored)
 
 ![Demo image showing different order options for tags](static/assets/demo-order.png)
 *Demo image showing different order options for tags*
 
-- An ordered list of all tags which appear in any of the user's anime is shown, with the following informations for each anime:
-  - Tag name
-  - Tag type
-  - Number of anime which include the tag
-  - Average score of animes
-  - Standard deviation of scores
-  - Number of anime which are scored
-  - Graph of a normal distribution for scores of anime with the tag, as well a distribution of scores for all anime of any tag, for comparison
-- The user can click on any of the listed tags to open a dropdown list of all anime which include the selected tag. Shown for each anime are:
-  - Name
-  - Score (if scored, else '-')
-  - Community acceptance of the tag
-  - Link to the AniList page of the anime (by clicking on the name)
+An ordered list of all tags which appear in any of the user's anime is shown, with the following informations for each anime:
+
+- Tag name
+- Tag type
+- Number of anime which include the tag
+- Average score of animes
+- Standard deviation of scores
+- Number of anime which are scored
+- Graph of a normal distribution for scores of anime with the tag, as well a distribution of scores for all anime of any tag, for comparison
+
+The user can click on any of the listed tags to open a dropdown list of all anime which include the selected tag. Shown for each anime are:
+
+- Name
+- Score (if scored, else '-')
+- Community acceptance of the tag
+- Link to the AniList page of the anime (by clicking on the name)
 
 ![Demo image showing anime dropdown for a tag](static/assets/demo-anime.png)
 *Demo image showing anime dropdown for a tag*
+
+### Score distribution modal
+
+The user can click on the score distribution of any of the tags to open a more detailed modal view. The following things are shown:
+
+- Same basic information on the tag as in the list.
+- A legend explaining all elements in the graph.
+- A bigger view of both normal distributions: Scores across scored anime with theselected tag (solid blue), and scores across all scored anime.
+- Hovering over any of the curves shows the distribution properties.
+- Vertical marks for the average score and the 1-standard-deviation range.
+- A labeled horizontal axis for scores from 0 to 10 with gridlines on the graph.
+- Individual ticks for every anime which includes the selected tag, showing actualscores on the axis.
+- Hovering over a tick shows more information on the anime.
+
+![Demo image showing distribution modal for a tag](static/assets/demo-modal.png)
+*Demo image showing distribution modal for a tag*
 
 ## Workflow
 
@@ -83,6 +106,7 @@ The summary section at the top of the main results shows the following informati
 - A normal distribution is fit to the scores of each tag.
 - A feedback message on the number of anime and tags, and scores, is shown.
 - Finally, the list structure of tags and their anime is generated, including a svg graph of their score normal distribution (and the base normal distribution for all tags).
+- The big distribution svg is generated live every time the modal is opened.
 
 ## Setup
 

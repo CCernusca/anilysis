@@ -60,6 +60,29 @@
     <ol id="tagList" class="tag-list"></ol>
   </main>
 
+  <!-- Expanded distribution view -->
+  <div id="distModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="distTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="distTitle"></h2>
+          <div id="distSubtitle" class="modal-sub"></div>
+        </div>
+        <button type="button" id="distClose" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="legend">
+        <span><svg width="22" height="8"><line class="curve-tag" x1="1" x2="21" y1="4" y2="4"/></svg>This tag (fitted normal)</span>
+        <span><svg width="22" height="8"><line class="curve-overall" x1="1" x2="21" y1="4" y2="4"/></svg>All anime</span>
+        <span><svg width="22" height="8"><line class="sigma-line" x1="1" x2="21" y1="4" y2="4"/></svg>µ ± σ</span>
+        <span><svg width="22" height="8"><line class="rug" x1="11" x2="11" y1="0" y2="8"/></svg>One anime</span>
+      </div>
+      <div id="distChart" class="dist-chart"></div>
+      <p class="modal-hint">Hover over a curve for its parameters, or a tick for the anime.</p>
+    </div>
+    <div id="distTooltip" class="chart-tooltip" hidden></div>
+  </div>
+
   <script src="static/js/main.js"></script>
 </body>
 </html>
