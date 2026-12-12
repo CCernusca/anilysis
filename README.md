@@ -1,5 +1,7 @@
 # AniLysis
 
+<img src="static/assets/logo.svg" alt="Logo" width="50%">
+
 A static webapp made using HTML, CSS and JS which fetches a user's watched anime from their AniList profile and analyses tags and score distributions.
 
 ![Demo image of the webapp in use](static/assets/demo-use.png)
