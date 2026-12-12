@@ -42,9 +42,21 @@
   </header>
 
   <main>
-    <!-- Data output -->
     <div id="status" class="status-msg">Enter an AniList username to get started.</div>
-    <div id="summary" class="summary"></div>
+    <div class="summary-bar">
+      <div id="summary" class="summary"></div>
+      <div class="sort-controls" id="sortControls" hidden>
+        <label for="sortBy">Order by</label>
+        <select id="sortBy">
+          <option value="count" selected>Anime</option>
+          <option value="name">Alphabetical</option>
+          <option value="mu">Average score (µ)</option>
+          <option value="sigma">Standard deviation (σ)</option>
+          <option value="n">Scored anime (n)</option>
+        </select>
+        <button type="button" id="sortDir" title="Toggle sort direction">↓ Desc</button>
+      </div>
+    </div>
     <ol id="tagList" class="tag-list"></ol>
   </main>
 
